@@ -22,4 +22,8 @@ apt install -y \
     python3-pycryptodome \
     qemu-user-static \
     unzip \
-    wget 
+    wget
+
+wget -O /tmp/dak.deb https://deb.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2025.1_all.deb
+echo "9ea7778e443144ca490668737a8ab22dd3e748bb99e805e22ec055abeb3c7fac  /tmp/dak.deb" | sha256sum -c
+dpkg -i /tmp/dak.deb

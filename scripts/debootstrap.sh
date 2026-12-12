@@ -78,7 +78,9 @@ chmod 0600 ${CHROOT}/etc/NetworkManager/system-connections/*
 cp configs/99-custom.conf ${CHROOT}/etc/NetworkManager/conf.d/
 
 # install kernel
-wget -O - https://mirror.postmarketos.org/postmarketos/main/aarch64/linux-postmarketos-qcom-msm8916-6.12.1-r5.apk \
+wget -O /tmp/kernel.apk https://mirror.postmarketos.org/postmarketos/v26.06/aarch64/linux-postmarketos-qcom-msm8916-6.12.1-r5.apk
+echo "0dba1a1da6c271d335ce0790fcc9503e4bff164ea5601e75da6337600174b5c8  /tmp/kernel.apk" | sha256sum -c
+cat /tmp/kernel.apk \
     | tar xkzf - -C ${CHROOT} --exclude=.PKGINFO --exclude=.SIGN* 2>/dev/null
 
 mkdir -p ${CHROOT}/boot/extlinux
